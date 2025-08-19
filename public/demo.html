@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Simple - Aprendiz IO</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      .log {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 10px;
+        margin: 10px 0;
+        font-family: monospace;
+        white-space: pre-wrap;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+      .success {
+        color: #28a745;
+      }
+      .error {
+        color: #dc3545;
+      }
+      .info {
+        color: #17a2b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚀 Demo Simple - Aprendiz IO</h1>
+
+      <h3>Probar Estrategias:</h3>
+      <button onclick="testCanvas()">🎨 Canvas</button>
+      <button onclick="testMoodle()">📚 Moodle</button>
+      <button onclick="testWordPress()">🌐 WordPress</button>
+      <button onclick="testReact()">⚛️ React</button>
+
+      <!-- <h3>Funciones:</h3>
+      <button onclick="runAll()">🚀 Probar Todas</button>
+      <button onclick="showInfo()">🏭 Info Factory</button>
+      <button onclick="clearAll()">🗑️ Limpiar</button>
+      <button onclick="clearLog()">🧹 Limpiar Log</button> -->
+
+      <h3>Estado:</h3>
+      <p>Estrategias: <span id="count">0</span></p>
+      <p>Usuario: <span id="user">❌</span></p>
+      <p>Curso: <span id="course">❌</span></p>
+
+      <h3>Log:</h3>
+      <div id="log" class="log">
+        Demo cargado. Haz clic en un botón para comenzar.
+      </div>
+    </div>
+
+    <script type="module">
+      import { StrategyFactory } from "./strategies.js";
+
+      window.ENV = {
+        COURSE: {
+          long_name:
+            "GESTIÓN DE INNOVACIÓN_CABA - BIOLOGIA CELULAR - DEVBIOQ3.202310.1341.TR.AV",
+        },
+        user: {
+          mail: "",
+          id: "149587",
+          name: "User Bitlogic",
+          integration_id: "USER_BITLOGIC",
+          sis_user_id: "USER_BITLOGIC",
+        },
+      };
+
+      function log(message, type = "info") {
+        const logDiv = document.getElementById("log");
+        const timestamp = new Date().toLocaleTimeString();
+        const className =
+          type === "success" ? "success" : type === "error" ? "error" : "info";
+        logDiv.innerHTML += `[${timestamp}] <span class="${className}">${message}</span>\n`;
+        logDiv.scrollTop = logDiv.scrollHeight;
+      }
+
+      function updateStatus() {
+        const count = StrategyFactory.getStrategyCount();
+        const user = window.aprendizIo?.user;
+        const course = window.aprendizIo?.course;
+
+        document.getElementById("count").textContent = count;
+        document.getElementById("user").textContent = user ? "✅" : "❌";
+        document.getElementById("course").textContent = course ? "✅" : "❌";
+      }
+
+      window.testCanvas = async () => {
+        try {
+          log("Probando Canvas...", "info");
+          const strategy = StrategyFactory.createStrategy({
+            type: "canvas",
+            clientId: "demo_canvas",
+          });
+          await strategy.loadWidget();
+          log("Canvas completado", "success");
+          updateStatus();
+        } catch (error) {
+          log(`Error Canvas: ${error.message}`, "error");
+        }
+      };
+
+      window.testMoodle = async () => {
+        try {
+          log("Probando Moodle...", "info");
+          const strategy = StrategyFactory.createStrategy({
+            type: "moodle",
+            clientId: "demo_moodle",
+          });
+          await strategy.loadWidget();
+          log("Moodle completado", "success");
+          updateStatus();
+        } catch (error) {
+          log(`Error Moodle: ${error.message}`, "error");
+        }
+      };
+
+      window.testWordPress = async () => {
+        try {
+          log("Probando WordPress...", "info");
+          const strategy = StrategyFactory.createStrategy({
+            type: "wordpress",
+            clientId: "demo_wordpress",
+          });
+          await strategy.loadWidget();
+          log("WordPress completado", "success");
+          updateStatus();
+        } catch (error) {
+          log(`Error WordPress: ${error.message}`, "error");
+        }
+      };
+
+      window.testReact = async () => {
+        try {
+          log("Probando React...", "info");
+          const strategy = StrategyFactory.createStrategy({
+            type: "react",
+            clientId: "demo_react",
+          });
+          await strategy.loadWidget();
+          log("React completado", "success");
+          updateStatus();
+        } catch (error) {
+          log(`Error React: ${error.message}`, "error");
+        }
+      };
+
+      window.runAll = async () => {
+        log("Ejecutando todas las estrategias...", "info");
+        await testCanvas();
+        await testMoodle();
+        await testWordPress();
+        await testReact();
+        log("Todas completadas", "success");
+      };
+
+      window.showInfo = () => {
+        const count = StrategyFactory.getStrategyCount();
+        const keys = StrategyFactory.getStrategyKeys();
+        log(`Total estrategias: ${count}`, "info");
+        log(`Claves: ${keys.join(", ")}`, "info");
+      };
+
+      window.clearAll = () => {
+        StrategyFactory.clearAllStrategies();
+        log("Estrategias limpiadas", "info");
+        updateStatus();
+      };
+
+      window.clearLog = () => {
+        document.getElementById("log").innerHTML = "Log limpiado.\n";
+      };
+
+      log("Demo cargado correctamente", "success");
+    </script>
+  </body>
+</html>
